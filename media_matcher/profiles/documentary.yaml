@@ -1,0 +1,24 @@
+category: documentary
+
+normalize:
+  lowercase: true
+  strip_punctuation: true
+  collapse_whitespace: true
+  strip_leading_articles: [the, a, an]
+
+features:
+  title_similarity:
+    scorer: token_set_ratio
+    weight: 0.65
+  year_match:
+    scorer: year_window
+    window: 3
+    weight: 0.20
+  director_match:
+    scorer: token_set_ratio
+    weight: 0.15
+
+thresholds:
+  auto_accept: 0.90
+  needs_review: 0.60
+  reject: 0.40
